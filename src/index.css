@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #0B0D1C;
+  --color-midnight-soft: #13162B;
+  --color-midnight-elevated: #1A1E38;
+  --color-cream: #FAF8F4;
+  --color-cream-muted: #F0ECE3;
+  --color-ink: #13162B;
+  --color-ink-muted: #575B75;
+  --color-violet-accent: #8B7CF6;
+  --color-violet-deep: #5B4BE0;
+  --color-lavender: #C4B8FF;
+  --color-gold-warm: #E8C98F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.aura-serif {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+}
+
+.aura-surface {
+  @apply bg-white dark:bg-[#13162B] border border-[#E5E1D8] dark:border-[#B6AFE0]/14;
+}
+
+.aura-surface-subtle {
+  @apply bg-[#F4F1EA] dark:bg-[#191D36]/80 border border-[#E5E1D8]/80 dark:border-[#B6AFE0]/10;
+}
+
+.aura-glass {
+  @apply bg-white/85 dark:bg-[#0E1124]/85 backdrop-blur-md;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Smooth focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #8B7CF6;
+  outline-offset: 2px;
+}
+
+/* Gentle entrance animation using compositor-only properties */
+@keyframes auraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aura-enter {
+  animation: auraFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 124, 246, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 124, 246, 0.45);
+}

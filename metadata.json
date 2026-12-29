@@ -1,0 +1,6 @@
+{
+  "name": "AURA — Personal AI Mentor & Daily Companion",
+  "description": "A personal AI mentor, life assistant, habit and goal tracker, private journal, and daily knowledge companion designed as an installable Progressive Web App.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
